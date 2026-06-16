@@ -1,0 +1,52 @@
+1. Awalnya membahas bisnis AI Generator berbasis token.
+
+2. Membahas model bisnis:
+   - User beli token
+   - Generate AI
+   - Token berkurang
+
+3. Memutuskan membangun platform sendiri.
+
+4. Membuat struktur project dari nol.
+
+5. Sempat salah membuat folder project dan mengulang setup.
+
+6. Berhasil membuat project Next.js baru:
+   digital-creative-id
+
+7. Mengunci struktur folder utama.
+
+8. Membuat DashboardLayout.
+
+9. Membuat Sidebar.
+
+10. Membuat Navbar.
+
+11. Membuat Dashboard V1.
+
+12. Menambahkan logo Digital Creative ID.
+
+13. Membuat komponen dashboard:
+    - TokenCard
+    - StatsCard
+    - ActivityCard
+
+14. Membuat halaman Generator V1.
+
+15. Membuat komponen generator:
+    - PromptBox
+    - ModelSelector
+    - GenerateButton
+    - ResultCard
+
+16. Berhasil membuka:
+    /dashboard
+
+17. Berhasil membuka:
+    /generator
+
+18. Saat ini masuk fase:
+    Generator V2
+
+19. Langkah berikutnya:
+    config/token-cost.ts

@@ -1,0 +1,31 @@
+Reference Image                                   1 / 3
+
+┌──────────────┐ ┌──────────────┐ 
+│              │ │              │ 
+│    Preview   │ │      +       │ 
+│              │ │              │ 
+│              │ │    Tambah    │ 
+└──────────────┘ └──────────────┘ 
+User tidak melihat kotak kosong yang tidak diperlukan.
+⬇
+
+Reference Image                                   2 / 3
+
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│              │ │              │ │              │
+│    Preview   │ │    Preview   │ │      +       │
+│              │ │              │ │              │
+│              │ │              │ │    Tambah    │
+└──────────────┘ └──────────────┘ └──────────────┘
+Masih jelas bahwa user masih bisa menambah gambar.
+⬇
+
+Reference Image                                   3 / 3
+
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│              │ │              │ │              │
+│    Preview   │ │    Preview   │ │    Preview   │
+│              │ │              │ │              │
+│              │ │              │ │              │
+└──────────────┘ └──────────────┘ └──────────────┘
+Kotak tambah langsung hilang.

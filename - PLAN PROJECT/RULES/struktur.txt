@@ -1,0 +1,205 @@
+AI-STUDIO/
+│
+├── app/
+│   │
+│   ├── page.tsx                 # Landing Page
+│   │
+│   ├── api/
+│   │
+│   ├── auth/
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   │
+│   │   └── register/
+│   │       └── page.tsx
+│   │
+│   ├── dashboard/
+│   │   └── page.tsx
+│   │
+│   ├── prompt-to-image/
+│   │   └── page.tsx
+│   │
+│   ├── image-to-video/
+│   │   └── page.tsx
+│   │
+│   ├── motion-video/
+│   │   └── page.tsx
+│   │
+│   ├── storyboard/
+│   │   └── page.tsx
+│   │
+│   ├── history/
+│   │   └── page.tsx
+│   │
+│   ├── billing/
+│   │   └── page.tsx
+│   │
+│   ├── profile/
+│   │   └── page.tsx
+│   │
+│   ├── layout.tsx
+│   └── globals.css
+│
+├── components/
+│   │
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── EmptyState.tsx
+│   │   ├── FormSection.tsx
+│   │   ├── Input.tsx
+│   │   ├── Label.tsx
+│   │   ├── PageHeader.tsx
+│   │   ├── Panel.tsx
+│   │   ├── PreviewPanel.tsx
+│   │   ├── Select.tsx
+│   │   ├── Textarea.tsx
+│   │   ├── TokenCard.tsx
+│   │   ├── LoadingAnimation.tsx
+│   │   └── UploadBox.tsx
+│   │
+│   ├── loading/
+│   │   ├── index.ts
+│   │   ├── Orbit.tsx
+│   │   ├── Flower.tsx
+│   │   ├── Pixel.tsx
+│   │   ├── HollowDots.tsx
+│   │   ├── IntersectingCircles.tsx
+│   │   ├── Radar.tsx
+│   │   ├── ScalingSquares.tsx
+│   │   ├── HalfCircle.tsx
+│   │   ├── TrinityRings.tsx
+│   │   ├── FulfillingSquare.tsx
+│   │   ├── CirclesToRhombuses.tsx
+│   │   ├── Semipolar.tsx
+│   │   ├── SelfBuildingSquare.tsx
+│   │   ├── SwappingSquares.tsx
+│   │   ├── FulfillingBouncingCircle.tsx
+│   │   ├── Fingerprint.tsx
+│   │   ├── Spring.tsx
+│   │   ├── Atom.tsx
+│   │   ├── LoopingRhombuses.tsx
+│   │   └── BreedingRhombus.tsx
+│   │
+│   ├── layout/
+│   │   ├── Sidebar.tsx
+│   │   ├── Navbar.tsx
+│   │   └── DashboardLayout.tsx
+│   │
+│   ├── dashboard/
+│   │   ├── TokenCard.tsx
+│   │   ├── StatsCard.tsx
+│   │   └── ActivityCard.tsx
+│   │
+│   ├── prompt-to-image/
+│   │   ├── PromptBox.tsx
+│   │   ├── ModelSelector.tsx
+│   │   ├── GenerateButton.tsx
+│   │   ├── CostPreview.tsx
+│   │   ├── UploadBox.tsx
+│   │   ├── ReferenceGallery.tsx
+│   │   ├── LoadingState.tsx
+│   │   └── ResultCard.tsx
+│   │
+│   ├── image-to-video/
+│   │   ├── UploadCard.tsx
+│   │   ├── PromptBox.tsx
+│   │   ├── DurationSelector.tsx
+│   │   ├── AspectRatio.tsx
+│   │   ├── GenerateButton.tsx
+│   │   ├── ModelSelector.tsx
+│   │   └── ResultPreview.tsx
+│   │
+│   ├── motion-video/
+│   │   ├── ModelSelector.tsx
+│   │   ├── ModeSelector.tsx
+│   │   ├── OrientationSelector.tsx
+│   │   ├── ImageUpload.tsx
+│   │   ├── VideoUpload.tsx
+│   │   ├── PromptBox.tsx
+│   │   ├── SoundToggle.tsx
+│   │   ├── GenerateButton.tsx
+│   │   ├── ResultPreview.tsx
+│   │   └── CostPreview.tsx
+│   │
+│   ├── storyboard/
+│   │   ├── ProductUpload.tsx
+│   │   ├── ProductInfo.tsx
+│   │   ├── PlatformSelector.tsx
+│   │   ├── DurationSelector.tsx
+│   │   ├── StyleSelector.tsx
+│   │   ├── StoryboardPreview.tsx
+│   │   └── GenerateButton.tsx
+│   │
+│   ├── billing/
+│   │   ├── WalletCard.tsx
+│   │   ├── TopupCard.tsx
+│   │   └── TransactionTable.tsx
+│   │
+│   └── history/
+│       ├── HistoryCard.tsx
+│       ├── HistoryGrid.tsx
+│       ├── HistoryPreviewModal.tsx
+│       ├── HistoryDeleteModal.tsx
+│       ├── HistoryTable.tsx
+│       └── EmptyState.tsx
+│
+├── config/
+│   │
+│   ├── token-cost.ts
+│   └── app-config.ts
+│
+├── constants/
+│   │
+│   ├── routes.ts
+│   ├── menu.ts
+│   └── models.ts
+│
+├── hooks/
+│   │
+│   ├── useAuth.ts
+│   ├── useWallet.ts
+│   ├── useToken.ts
+│   ├── useStoryboard.ts
+│   ├── useImageToVideo.ts
+│   ├── usePromptToImage.ts
+│   └── useMotionVideo.ts
+│
+├── lib/
+│   │
+│   ├── supabase.ts
+│   ├── openai.ts
+│   ├── gemini.ts
+│   └── utils.ts
+│
+├── services/
+│   │
+│   ├── history.service.ts
+│   ├── prompt-to-image.service.ts
+│   ├── image-to-video.service.ts
+│   ├── storyboard.service.ts
+│   ├── token.service.ts
+│   └── wallet.service.ts
+│
+├── types/
+│   │
+│   ├── prompt-to-image.ts
+│   ├── image-to-video.ts (nanti)
+│   ├── user.ts
+│   ├── wallet.ts
+│   └── transaction.ts
+│
+├── public/
+│   │
+│   ├── images/
+│   ├── icons/
+│   └── logo/
+│
+├── PROJECT_PLAN.md
+│
+├── package.json
+├── tsconfig.json
+├── next.config.ts
+└── README.md
+
+Link Animasi Loading : https://epic-spinners.vuestic.dev/

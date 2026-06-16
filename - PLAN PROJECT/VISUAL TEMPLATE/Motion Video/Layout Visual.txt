@@ -1,0 +1,57 @@
+Layout Motion Video :
+
+┌──────────────────────────────────────┐
+
+🎥 Motion Video
+
+Gerakkan karakter dari gambar dengan video referensi
+
+──────────────────────────────────────
+
+AI Model
+
+▼ Kling 3.0 Motion Control
+
+──────────────────────────────────────
+
+Upload Image        Upload Video
+
+┌──────────────┐    ┌──────────────┐
+
+└──────────────┘    └──────────────┘
+
+──────────────────────────────────────
+
+Advanced Settings
+
+Mode
+
+[ Standard ] [ Pro ]
+
+──────────────────────────────────────
+
+Character Orientation
+
+▼ Follow Reference Video
+
+──────────────────────────────────────
+
+Motion Prompt
+
+┌───────────────────────────────┐
+
+└───────────────────────────────┘
+
+──────────────────────────────────────
+
+Keep Original Sound
+
+[ Toggle ]
+
+──────────────────────────────────────
+
+Token
+
+──────────────────────────────────────
+
+Generate Motion
