@@ -2,7 +2,7 @@
 
 //============== Import ==============//
 
-import { Copy, Download, Film, Play } from "lucide-react";
+import { Film } from "lucide-react";
 
 import EmptyState from "@/components/ui/EmptyState";
 import LoadingAnimation from "@/components/ui/LoadingAnimation";
@@ -20,7 +20,6 @@ interface ResultPreviewProps {
 export default function ResultPreview({
   isGenerating = false,
   videoUrl = null,
-  prompt = "",
 }: ResultPreviewProps) {
   //============== Loading ==============//
 
@@ -29,55 +28,61 @@ export default function ResultPreview({
       <div
         className="
           flex
-          h-full
           min-h-155
-          flex-col
+          w-full
           items-center
           justify-center
-          rounded-xl
-          border
-          border-slate-800
-          bg-slate-950
-          text-center
+          overflow-hidden
+          p-12
         "
       >
-        <LoadingAnimation variant="orbit" />
-
-        <h2
+        <div
           className="
-            mt-8
-            text-2xl
-            font-bold
-            text-white
+            flex
+            flex-col
+            items-center
+            justify-center
+            text-center
           "
         >
-          Generating Motion...
-        </h2>
+          <LoadingAnimation variant="orbit" />
 
-        <p
-          className="
-            mt-3
-            max-w-md
-            text-sm
-            leading-7
-            text-slate-500
-          "
-        >
-          AI sedang membuat motion video dari image dan reference video yang
-          telah dipilih.
-        </p>
+          <h2
+            className="
+              mt-8
+              text-2xl
+              font-bold
+              text-white
+            "
+          >
+            Generating Motion...
+          </h2>
+
+          <p
+            className="
+              mt-3
+              max-w-110
+              text-sm
+              leading-7
+              text-slate-500
+            "
+          >
+            AI sedang membuat motion video berdasarkan prompt dan model yang
+            telah dipilih.
+          </p>
+        </div>
       </div>
     );
   }
 
-  //============== Empty ==============//
+  //============== Empty State ==============//
 
   if (!videoUrl) {
     return (
       <EmptyState
         icon={<Film size={42} className="text-cyan-400" />}
         title="No Motion Generated"
-        description="Motion video hasil AI akan muncul di sini setelah proses generate selesai."
+        description="Your generated motion video will appear here."
       />
     );
   }
@@ -88,170 +93,70 @@ export default function ResultPreview({
     <div
       className="
         flex
-        h-full
-        flex-col
+        min-h-155
+        w-full
+        items-center
+        justify-center
         overflow-hidden
-        rounded-xl
-        border
-        border-slate-800
-        bg-slate-950
+        p-10
       "
     >
-      {/*============== Header ==============*/}
-
       <div
         className="
-          flex
-          items-center
-          justify-between
-          border-b
+          relative
+          w-full
+          overflow-hidden
+          rounded-2xl
+          border
           border-slate-800
-          p-5
+          bg-black
+          shadow-2xl
         "
       >
-        <div>
-          <p
-            className="
-              text-xs
-              uppercase
-              tracking-[0.3em]
-              text-cyan-400
-            "
-          >
-            AI MOTION
-          </p>
+        <video
+          controls
+          className="
+            max-h-155
+            w-full
+            object-contain
+          "
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
 
-          <h2
-            className="
-              mt-2
-              text-2xl
-              font-bold
-            "
-          >
-            Motion Preview
-          </h2>
-        </div>
-
-        <div className="flex gap-2">
-          <button
-            className="
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-xl
-              border
-              border-slate-800
-              bg-slate-900
-              transition-all
-              hover:border-cyan-500
-            "
-          >
-            <Copy size={18} />
-          </button>
-
-          <button
-            className="
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-xl
-              border
-              border-slate-800
-              bg-slate-900
-              transition-all
-              hover:border-cyan-500
-            "
-          >
-            <Download size={18} />
-          </button>
-        </div>
-      </div>
-
-      {/*============== Video ==============*/}
-
-      <div className="flex-1 p-5">
         <div
           className="
-            relative
-            flex
-            h-full
-            items-center
-            justify-center
-            overflow-hidden
+            pointer-events-none
+            absolute
+            inset-x-0
+            bottom-0
+            h-28
+            bg-linear-to-t
+            from-black/70
+            via-black/20
+            to-transparent
+          "
+        />
+
+        <div
+          className="
+            absolute
+            bottom-5
+            left-5
             rounded-xl
             border
-            border-slate-800
-            bg-black
-          "
-        >
-          <video
-            controls
-            className="
-              h-full
-              w-full
-              object-contain
-            "
-          >
-            <source src={videoUrl} type="video/mp4" />
-          </video>
-
-          <div
-            className="
-              absolute
-              bottom-4
-              right-4
-              flex
-              items-center
-              gap-2
-              rounded-xl
-              bg-black/70
-              px-3
-              py-2
-              backdrop-blur
-            "
-          >
-            <Play size={15} className="text-cyan-400" />
-
-            <span className="text-xs">Motion AI</span>
-          </div>
-        </div>
-      </div>
-
-      {/*============== Prompt ==============*/}
-
-      <div
-        className="
-          border-t
-          border-slate-800
-          bg-slate-900/50
-          p-5
-        "
-      >
-        <p
-          className="
+            border-cyan-500/20
+            bg-black/50
+            px-4
+            py-2
             text-xs
-            uppercase
-            tracking-[0.25em]
-            text-slate-500
+            font-medium
+            text-cyan-300
+            backdrop-blur-md
           "
         >
-          Motion Prompt
-        </p>
-
-        <p
-          className="
-            mt-3
-            text-sm
-            leading-7
-            text-slate-300
-          "
-        >
-          {prompt || "No prompt available"}
-        </p>
+          Motion AI Preview
+        </div>
       </div>
     </div>
   );

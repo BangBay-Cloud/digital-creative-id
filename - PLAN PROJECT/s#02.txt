@@ -1,0 +1,228 @@
+├── app/
+│   │
+│   ├── page.tsx                 # Landing Page
+│   │
+│   ├── api/
+│   │
+│   ├── auth/
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   │
+│   │   └── register/
+│   │       └── page.tsx
+│   │
+│   ├── dashboard/
+│   │   └── page.tsx
+│   │
+│   ├── prompt-to-image/
+│   │   └── page.tsx
+│   │
+│   ├── image-to-video/
+│   │   └── page.tsx
+│   │
+│   ├── motion-video/
+│   │   └── page.tsx
+│   │
+│   ├── storyboard/
+│   │   └── page.tsx
+│   │
+│   ├── history/
+│   │   └── page.tsx
+│   │
+│   ├── billing/
+│   │   └── page.tsx
+│   │
+│   ├── profile/
+│   │   └── page.tsx
+│   │
+│   ├── layout.tsx
+│   └── globals.css
+│
+├── components/
+│   │
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── EmptyState.tsx
+│   │   ├── FormSection.tsx
+│   │   ├── Input.tsx
+│   │   ├── Label.tsx
+│   │   ├── PageHeader.tsx
+│   │   ├── Panel.tsx
+│   │   ├── PreviewPanel.tsx
+│   │   ├── Select.tsx
+│   │   ├── Textarea.tsx
+│   │   ├── TokenCard.tsx
+│   │   ├── LoadingAnimation.tsx
+│   │   └── UploadBox.tsx
+│   │
+│   ├── loading/
+│   │   ├── index.ts
+│   │   ├── Orbit.tsx
+│   │   ├── Flower.tsx
+│   │   ├── Pixel.tsx
+│   │   ├── HollowDots.tsx
+│   │   ├── IntersectingCircles.tsx
+│   │   ├── Radar.tsx
+│   │   ├── ScalingSquares.tsx
+│   │   ├── HalfCircle.tsx
+│   │   ├── TrinityRings.tsx
+│   │   ├── FulfillingSquare.tsx
+│   │   ├── CirclesToRhombuses.tsx
+│   │   ├── Semipolar.tsx
+│   │   ├── SelfBuildingSquare.tsx
+│   │   ├── SwappingSquares.tsx
+│   │   ├── FulfillingBouncingCircle.tsx
+│   │   ├── Fingerprint.tsx
+│   │   ├── Spring.tsx
+│   │   ├── Atom.tsx
+│   │   ├── LoopingRhombuses.tsx
+│   │   └── BreedingRhombus.tsx
+│   │
+│   ├── layout/
+│   │   ├── Sidebar.tsx
+│   │   ├── Navbar.tsx
+│   │   └── DashboardLayout.tsx
+│   │
+│   ├── dashboard/
+│   │   ├── TokenCard.tsx
+│   │   ├── StatsCard.tsx
+│   │   └── ActivityCard.tsx
+│   │
+│   ├── prompt-to-image/
+│   │   ├── PromptBox.tsx
+│   │   ├── ModelSelector.tsx
+│   │   ├── GenerateButton.tsx
+│   │   ├── CostPreview.tsx
+│   │   ├── UploadBox.tsx
+│   │   ├── ReferenceGallery.tsx
+│   │   ├── LoadingState.tsx
+│   │   └── ResultPreview.tsx
+│   │
+│   ├── image-to-video/
+│   │   ├── UploadBox.tsx
+│   │   ├── PromptBox.tsx
+│   │   ├── DurationSelector.tsx
+│   │   ├── AspectRatio.tsx
+│   │   ├── GenerateButton.tsx
+│   │   ├── ModelSelector.tsx
+│   │   ├── ReferenceGallery.tsx
+│   │   └── ResultPreview.tsx
+│   │
+│   ├── motion-video/
+│   │   ├── ModelSelector.tsx
+│   │   ├── ModeSelector.tsx
+│   │   ├── OrientationSelector.tsx
+│   │   ├── UploadBox.tsx
+│   │   ├── VideoUpload.tsx
+│   │   ├── PromptBox.tsx
+│   │   ├── SoundToggle.tsx
+│   │   ├── GenerateButton.tsx
+│   │   ├── ResultPreview.tsx
+│   │   └── CostPreview.tsx
+│   │
+│   ├── storyboard/
+│   │   ├── UploadBox.tsx
+│   │   ├── ProductInfo.tsx
+│   │   ├── PlatformSelector.tsx
+│   │   ├── DurationSelector.tsx
+│   │   ├── StyleSelector.tsx
+│   │   ├── ResultPreview.tsx
+│   │   └── GenerateButton.tsx
+│   │
+│   ├── billing/
+│   │   ├── WalletCard.tsx
+│   │   ├── TopupCard.tsx
+│   │   └── TransactionTable.tsx
+│   │
+│   └── history/
+│       ├── HistoryCard.tsx
+│       ├── HistoryGrid.tsx
+│       ├── HistoryPreviewModal.tsx
+│       ├── HistoryDeleteModal.tsx
+│       ├── HistoryTable.tsx
+│       └── EmptyState.tsx
+│
+├── providers/
+│   │  
+│   ├── index.ts
+│   ├── openai.provider.ts
+│   ├── gemini.provider.ts
+│   ├── nano-banana.provider.ts
+│   ├── flux.provider.ts
+│   ├── recraft.provider.ts
+│   ├── veo.provider.ts
+│   └── kling.provider.ts
+│  
+├── config/
+│   │
+│   ├── token-cost.ts
+│   └── app-config.ts
+│
+├── constants/
+│   │
+│   ├── menu.ts 
+│   ├── models.ts 
+│   ├── routes.ts 
+│   ├── aspect-ratio.ts 
+│   ├── duration.ts  
+│   ├── mode.ts 
+│   ├── orientation.ts 
+│   └── platform.ts
+│
+├── hooks/
+│   │
+│   ├── useAuth.ts 
+│   ├── useWallet.ts 
+│   ├── useToken.ts 
+│   ├── usePromptToImage.ts 
+│   ├── useImageToVideo.ts 
+│   ├── useMotionVideo.ts 
+│   └── useStoryboard.ts
+│
+├── lib/
+│   │
+│   ├── supabase.ts
+│   │ 
+│   └── utils/
+│       ├── copy.ts 
+│       ├── date.ts 
+│       ├── download.ts 
+│       ├── format.ts 
+│       ├── token.ts 
+│       └── index.ts
+│
+├── services/
+│   │
+│   ├── prompt-to-image.service.ts 
+│   ├── image-to-video.service.ts 
+│   ├── motion-video.service.ts 
+│   ├── storyboard.service.ts 
+│   ├── token.service.ts 
+│   ├── wallet.service.ts 
+│   ├── history.service.ts 
+│   └── billing.service.ts
+│
+├── types/
+│   │
+│   ├── api.ts 
+│   ├── image.ts 
+│   ├── model.ts 
+│   ├── prompt.ts 
+│   ├── storyboard.ts 
+│   ├── transaction.ts 
+│   ├── user.ts 
+│   ├── video.ts 
+│   └── wallet.ts
+│
+├── public/
+│   │
+│   ├── images/
+│   ├── icons/
+│   └── logo/
+│
+├── PROJECT_PLAN.md 
+├── README.md 
+├── package.json 
+├── tsconfig.json 
+└── next.config.ts

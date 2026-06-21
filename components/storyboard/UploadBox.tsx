@@ -1,47 +1,29 @@
 "use client";
 
-import {
-  ImagePlus,
-  Upload,
-  X,
-} from "lucide-react";
+import { ImagePlus, Upload, X } from "lucide-react";
 
-import {
-  useRef,
-  useState,
-} from "react";
+import { useRef, useState } from "react";
 
 interface ProductUploadProps {
   value?: File | null;
-  onChange?: (
-    file: File | null
-  ) => void;
+  onChange?: (file: File | null) => void;
 }
 
-export default function ProductUpload({
-  value,
-  onChange,
-}: ProductUploadProps) {
-  const inputRef =
-    useRef<HTMLInputElement>(null);
+export default function ProductUpload({ value, onChange }: ProductUploadProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const [preview, setPreview] =
-    useState<string | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
 
   function handleSelect() {
     inputRef.current?.click();
   }
 
-  function handleFile(
-    event: React.ChangeEvent<HTMLInputElement>
-  ) {
-    const file =
-      event.target.files?.[0];
+  function handleFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
 
     if (!file) return;
 
-    const url =
-      URL.createObjectURL(file);
+    const url = URL.createObjectURL(file);
 
     setPreview(url);
 
@@ -59,22 +41,7 @@ export default function ProductUpload({
   }
 
   return (
-    <div className="space-y-3">
-
-      {/* HEADER */}
-
-      <div className="flex items-center justify-between">
-
-        <label className="text-sm font-semibold">
-          Product Image
-        </label>
-
-        <span className="text-xs text-slate-500">
-          JPG • PNG • WEBP
-        </span>
-
-      </div>
-
+    <div className="space-y-2">
       {/* INPUT */}
 
       <input
@@ -88,10 +55,9 @@ export default function ProductUpload({
       {/* PREVIEW */}
 
       {preview ? (
-
         <div
           className="
-            relative
+            relative 
             overflow-hidden
             rounded-3xl
             border
@@ -99,7 +65,6 @@ export default function ProductUpload({
             bg-slate-900
           "
         >
-
           <img
             src={preview}
             alt="product"
@@ -129,15 +94,10 @@ export default function ProductUpload({
               hover:bg-red-500
             "
           >
-
             <X size={18} />
-
           </button>
-
         </div>
-
       ) : (
-
         <button
           type="button"
           onClick={handleSelect}
@@ -160,67 +120,31 @@ export default function ProductUpload({
             hover:bg-slate-950
           "
         >
-
           <div
             className="
               flex
-              h-16
-              w-16
+              h-15
+              w-15
               items-center
               justify-center
-              rounded-2xl
+              rounded-xl
               bg-cyan-500/10
             "
           >
-
-            <Upload
-              size={28}
-              className="text-cyan-400"
-            />
-
+            <Upload size={28} className="text-cyan-400" />
           </div>
 
           <div className="text-center">
-
-            <h3 className="text-lg font-bold">
+            <h3 className="mt-2 text-lg font-medium text-white">
               Upload Product
             </h3>
 
-            <p className="mt-2 text-sm text-slate-500">
-              Upload gambar produk untuk membuat
-              storyboard AI
+            <p className="mt-2 text-xs text-slate-500">
+              Upload gambar produk untuk membuat storyboard AI
             </p>
-
           </div>
-
-          <div
-            className="
-              flex
-              items-center
-              gap-2
-              rounded-xl
-              border
-              border-slate-700
-              bg-slate-800
-              px-5
-              py-3
-              text-sm
-              font-semibold
-              transition-all
-              hover:border-cyan-500
-            "
-          >
-
-            <ImagePlus size={18} />
-
-            Select Product Image
-
-          </div>
-
         </button>
-
       )}
-
     </div>
   );
 }

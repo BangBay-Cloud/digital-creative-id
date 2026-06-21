@@ -1,0 +1,97 @@
+AI-STUDIO/
+│
+├── app/                                       
+│   ├── layout.tsx                             
+│   ├── page.tsx                               
+│   ├── globals.css                            
+│   ├── api/                                   
+│   │
+│   ├── auth/
+│   │   ├── login/page.tsx
+│   │   └── register/page.tsx
+│   │
+│   ├── dashboard/page.tsx                     (Merender <DashboardFeature />)
+│   ├── prompt-to-image/page.tsx               (Merender <PromptToImageFeature />)
+│   ├── image-to-video/page.tsx                (Merender <ImageToVideoFeature />)
+│   ├── motion-video/page.tsx                  (Merender <MotionVideoFeature />)
+│   ├── storyboard/page.tsx                    (Merender <StoryboardFeature />)
+│   ├── billing/page.tsx                       (Merender <BillingFeature />)
+│   ├── profile/page.tsx                       (Merender <ProfileFeature />)
+│   └── history/page.tsx                       (Merender <HistoryFeature />)
+│
+├── components/                                
+│   └── ui/                                    <-- 1 FILE PUSAT UNTUK DIBAGI KE 8 FITUR
+│       ├── Button.tsx                         (Digunakan di semua tombol "Buy", "Generate", "Topup")
+│       ├── Card.tsx                           (Kerangka dasar kotak di Dashboard, Billing, & Profile)
+│       ├── Input.tsx                          (Input form login, register, profile, storyboard)
+│       ├── Textarea.tsx                       (Textarea untuk Box Prompt & Negative Prompt)
+│       ├── Select.tsx                         (Dropdown ModelSelector, AspectRatio, Category)
+│       ├── Spinner.tsx                        (State Loading global)
+│       ├── Table.tsx                          (Base component untuk Transaction & History Table)
+│       └── UploadBox.tsx                      (Satu file UI pusat untuk upload Image/Video/Product)
+│
+├── features/                                  <-- 8 FOLDER FITUR YANG SEBENARNYA
+│   │
+│   ├── dashboard/
+│   │   ├── components/
+│   │   │   ├── StatsCardSummary.tsx           (Menyusun 3 kartu atas: Token, Lifetime, Model)
+│   │   │   └── QuickActivityRow.tsx           (Daftar aktivitas pendek di bawah dashboard)
+│   │   └── index.tsx
+│   │
+│   ├── prompt-to-image/
+│   │   ├── components/
+│   │   │   ├── PromptFormSide.tsx             (Form kiri: Model, Reference, Prompt, AspectRatio)
+│   │   │   └── ImagePreviewContainer.tsx      (Sisi kanan: Tempat "No Image Generated" & Hasil AI)
+│   │   └── index.tsx
+│   │
+│   ├── image-to-video/
+│   │   ├── components/
+│   │   │   ├── VideoFormSide.tsx              (Form pengaturan durasi & rasio)
+│   │   │   └── VideoPreviewContainer.tsx      (Tempat preview player video)
+│   │   └── index.tsx
+│   │
+│   ├── motion-video/
+│   │   ├── components/
+│   │   │   ├── MotionFormSide.tsx             (Opsi Standard/Pro & Character Orientation)
+│   │   │   └── MotionPreviewContainer.tsx     
+│   │   └── index.tsx
+│   │
+│   ├── storyboard/
+│   │   ├── components/
+│   │   │   ├── ProductFormSide.tsx            (Input Baju Tidur Satin Premium, dll)
+│   │   │   └── StoryboardPreviewContainer.tsx 
+│   │   └── index.tsx
+│   │
+│   ├── billing/
+│   │   ├── components/
+│   │   │   ├── WalletStatus.tsx               (Kotak sisa token saat ini)
+│   │   │   ├── TopupPricingList.tsx           (List paket 100, 500, 1000 Token)
+│   │   │   └── TransactionHistoryTable.tsx    (Tabel riwayat pembayaran)
+│   │   └── index.tsx
+│   │
+│   ├── profile/
+│   │   ├── components/
+│   │   │   ├── UserIdentityCard.tsx           (Menampilkan nama, email, status aktif)
+│   │   │   └── UsageStatsGrid.tsx             (Grid untuk Total Generate & Token Digunakan)
+│   │   └── index.tsx
+│   │
+│   └── history/
+│       ├── components/
+│       │   ├── HistoryFilterBar.tsx           (Fitur cari prompt & dropdown filter model)
+│       │   ├── GenerationDataTable.tsx        (Tabel baris data: Flux Pro, Cyberpunk cat, dll)
+│       │   └── ActionButtons.tsx              (Ikon mata, unduh, re-generate, dan hapus)
+│       └── index.tsx
+│
+├── core/                                      
+│   ├── config/
+│   │   ├── app-config.ts
+│   │   └── token-cost.ts                      
+│   ├── constants/
+│   │   └── index.ts                           
+│   ├── lib/
+│   │   └── supabase.ts                        
+│   └── types/
+│       └── index.ts                           
+│
+├── public/                                    
+└── package.json

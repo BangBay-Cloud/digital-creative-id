@@ -1,0 +1,112 @@
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [ HEADER / TOP BAR ]                                                                                   │
+│ Welcome Back 👋                                                        [🔔] [⭐ Token 100] [ Topup ]  │
+├──────────────┬─────────────────────────────────────────────────────────────────────────────────────────┤
+│ [ SIDEBAR ]  │ [ MAIN CONTENT ]                                                                        │
+│              │ Welcome Back ⭐⭐⭐⭐⭐                                                               │
+│  Digital     │ Kelola token, AI Generator, dan aktivitas akun Anda.                                    │
+│  Creative.ID │                                                                                         │
+│              │ ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────────┐            │
+│  HOME        │ │ [ CARD 1 ]           │  │ [ CARD 2 ]           │  │ [ CARD 3 ]           │            │
+│  ┌────────┐  │ │ Token Tersedia       │  │ Lifetime Generate    │  │ All Model            │            │
+│  │Dashbd  │  │ │ 100                  │  │ 128                  │  │ 10                   │            │
+│  └────────┘  │ └──────────────────────┘  └──────────────────────┘  └──────────────────────┘            │
+│              │                                                                                         │
+│  AI CREATOR  │ ┌─────────────────────────────────────────────────────────────────────────────────────┐ │
+│  - Prompt..  │ │ Recent Activity                                                               [🕒]  │ │
+│  - Image..   │ │                                                                                     │ │
+│  - Motion..  │ │  ┌──────────────────────────────┐     ┌──────────────────────────────┐              │ │
+│  - Storybd.. │ │  │ Prompt To Image    [SUCCESS] │     │ Image To Video     [SUCCESS] │              │ │
+│              │ │  └──────────────────────────────┘     └──────────────────────────────┘              │ │
+│  ACCOUNT     │ │                                                                                     │ │
+│  - Billing   │ │  ┌──────────────────────────────┐     ┌──────────────────────────────┐              │ │
+│  - Profile   │ │  │ Motion Video       [SUCCESS] │     │ Storyboard         [SUCCESS] │              │ │
+│  - History   │ │  └──────────────────────────────┘     └──────────────────────────────┘              │ │
+│              │ └─────────────────────────────────────────────────────────────────────────────────────┘ │
+│ [ TOKEN ]    │                                                                                         │
+│ 100          │                                                                                         │
+└──────────────┴─────────────────────────────────────────────────────────────────────────────────────────┘
+
+1. Sidebar (Sisi Kiri): 
+Berisi logo, 
+menu navigasi (Home, AI Creator, Account), dan informasi sisa token di bagian paling bawah.
+
+2. Top Bar / Header (Atas): 
+Berisi teks "Welcome Back 👋", 
+tombol notifikasi, 
+informasi token, dan tombol "Topup".
+
+3. Main Content - Cards Row (Tengah Atas): Tiga kartu informasi utama: Token Tersedia, Lifetime Generate, dan All Model.
+
+4. Main Content - Recent Activity (Tengah Bawah): Berisi daftar riwayat aktivitas terakhir (Prompt To Image, Image To Video, dll.).
+
+
+creative-ai-platform/
+│
+├── .github/                         <-- Konfigurasi otomasi CI/CD (GitHub Actions)
+│   └── workflows/
+│       └── deploy.yml
+│
+├── public/                          <-- Aset statis publik yang tidak diproses oleh bundler
+│   ├── favicon.ico
+│   ├── logo.svg
+│   └── assets/
+│       ├── fonts/                   <-- Font khusus aplikasi
+│       └── images/                  <-- Gambar statis bawaan (contoh: default-avatar.png)
+│
+├── src/                             <-- CORE KODE SUMBER APLIKASI
+│   │
+│   ├── assets/                      <-- Aset media yang akan di-kompres otomatis oleh build tool
+│   │   └── icons/                   <-- Ikon-ikon SVG (Home, Sparkle, Clock, Lonceng, dll.)
+│   │
+│   ├── components/                  <-- 1. GLOBAL SHARED COMPONENTS (REUSABLE)
+│   │   ├── ui/                      <-- Komponen dasar (Atomic Design: Elements)
+│   │   │   ├── Button.jsx           (Tombol Topup, Tombol Menu)
+│   │   │   ├── Badge.jsx            (Badge status "SUCCESS", "ON", "OFF")
+│   │   │   ├── ProgressBar.jsx      (Indikator token & maintenance)
+│   │   │   ├── Card.jsx             (Kerangka dasar kotak pembungkus)
+│   │   │   └── Avatar.jsx           (Foto profil mini user)
+│   │   │
+│   │   └── layout/                  <-- Komponen struktur bingkai aplikasi (Structural)
+│   │       ├── Sidebar.jsx          (Menyusun Menu Home, AI Creator, Account)
+│   │       ├── TopBar.jsx           (Menyusun Greeting & Quick Action Controls)
+│   │       └── MainLayout.jsx       (Pembungkus utama yang menyatukan Sidebar + TopBar + Konten)
+│   │
+│   ├── config/                      <-- 2. KONFIGURASI APLIKASI
+│   │   ├── constants.js             (Menyimpan teks statis, batas limit token, dll.)
+│   │   └── environment.js           (Konfigurasi URL API backend)
+│   │
+│   ├── features/                    <-- 3. DOMAIN BERBASIS FITUR (MODULAR / ENKAPSULASI)
+│   │   │
+│   │   ├── dashboard/               <-- Fitur Dashboard Utama (Halaman di Gambar Anda)
+│   │   │   ├── components/
+│   │   │   │   ├── CardsSummaryRow.jsx (Baris yang merangkum 3 kartu statistik)
+│   │   │   │   └── RecentActivityList.jsx (Daftar riwayat aktivitas terbaru)
+│   │   │   ├── services/
+│   │   │   │   └── fetchDashboardData.js (Mengambil data jumlah token & riwayat ke API)
+│   │   │   └── DashboardPage.jsx     (Orchestrator: Menyatukan komponen di atas menjadi 1 halaman)
+│   │   │
+│   │   ├── ai-creator/              <-- Fitur AI Creator (Sesuai Navigasi Sidebar)
+│   │   │   ├── prompt-to-image/
+│   │   │   ├── image-to-video/
+│   │   │   └── storyboard/
+│   │   │
+│   │   └── account/                 <-- Fitur Pengaturan Akun (Sesuai Navigasi Sidebar)
+│   │       ├── billing/
+│   │       └── profile/
+│   │
+│   ├── hooks/                       <-- 4. CUSTOM LOGIC BERULANG (REACT HOOKS / UTILS LOGIC)
+│   │   ├── useAuth.js               (Mengecek apakah user sudah login)
+│   │   └── useToken.js              (Mengecek sisa token secara real-time)
+│   │
+│   ├── styles/                      <-- 5. CONFIGURASI GAYA & TEMA VISUAL
+│   │   ├── theme.css                (Palet warna dark-mode biru laut, ukuran font)
+│   │   └── global.css               (Reset browser dan gaya dasar)
+│   │
+│   ├── App.jsx                      <-- Root Component (Pintu masuk render visual)
+│   └── main.jsx                     <-- Entry Point JavaScript (Inisialisasi aplikasi)
+│
+├── .env.example                     <-- Template file konfigurasi/kunci API rahasia
+├── .gitignore                       <-- Daftar file yang tidak boleh masuk ke GitHub
+├── package.json                     <-- Daftar library/dependencies yang di-install
+└── vite.config.js                   <-- Konfigurasi build tool (Vite / Webpack / Next)

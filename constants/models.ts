@@ -1,6 +1,6 @@
-import { PromptToImageModel } from "@/types/prompt-to-image";
+import { AIModel } from "@/types/model";
 
-export const MODELS: PromptToImageModel[] = [
+export const MODELS: AIModel[] = [
   {
     id: "nano-banana-v1",
     name: "🍌 Nano Banana v1.0",

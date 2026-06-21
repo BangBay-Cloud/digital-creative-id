@@ -1,235 +1,205 @@
 "use client";
 
+//============== Import ==============//
+
 import {
   Smartphone,
   ShoppingBag,
   Camera,
   Play,
+  ChevronDown,
   Check,
 } from "lucide-react";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+//============== Types ==============//
 
 interface PlatformSelectorProps {
   value?: string;
   onChange?: (value: string) => void;
 }
 
+//============== Data ==============//
+
 const PLATFORMS = [
   {
     id: "tiktok",
     name: "TikTok",
     icon: Smartphone,
-    description: "Short Video UGC",
   },
   {
     id: "shopee",
     name: "Shopee",
     icon: ShoppingBag,
-    description: "Affiliate Video",
   },
   {
     id: "instagram",
     name: "Instagram",
     icon: Camera,
-    description: "Reels Content",
   },
   {
     id: "youtube",
     name: "YouTube",
     icon: Play,
-    description: "Shorts Video",
   },
 ];
+
+//============== Component ==============//
 
 export default function PlatformSelector({
   value = "tiktok",
   onChange,
 }: PlatformSelectorProps) {
-  const [selected, setSelected] =
-    useState(value);
+  const [selected, setSelected] = useState(value);
+
+  const [open, setOpen] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   function handleSelect(id: string) {
     setSelected(id);
 
     onChange?.(id);
+
+    setOpen(false);
   }
 
+  const selectedPlatform =
+    PLATFORMS.find((item) => item.id === selected) ?? PLATFORMS[0];
+
+  const SelectedIcon = selectedPlatform.icon;
+
   return (
-    <div className="space-y-4">
-
-      {/* HEADER */}
-
-      <div>
-
-        <p
-          className="
-            text-xs
-            uppercase
-            tracking-[0.3em]
-            text-cyan-400
-          "
-        >
-          PLATFORM
-        </p>
-
-        <h2
-          className="
-            mt-2
-            text-2xl
-            font-bold
-          "
-        >
-          Select Platform
-        </h2>
-
-        <p className="mt-2 text-sm text-slate-500">
-          Pilih platform untuk menyesuaikan
-          storyboard AI.
-        </p>
-
-      </div>
-
-      {/* GRID */}
-
-      <div className="grid grid-cols-2 gap-4">
-
-        {PLATFORMS.map((item) => {
-
-          const Icon = item.icon;
-
-          const active =
-            selected === item.id;
-
-          return (
-
-            <button
-              key={item.id}
-              type="button"
-              onClick={() =>
-                handleSelect(item.id)
-              }
-              className={`
-                relative
-                rounded-3xl
-                border
-                p-5
-                text-left
-                transition-all
-                duration-300
-
-                ${
-                  active
-                    ? "border-cyan-500 bg-cyan-500/10"
-                    : "border-slate-800 bg-slate-950 hover:border-cyan-500/50"
-                }
-              `}
-            >
-
-              {active && (
-
-                <div
-                  className="
-                    absolute
-                    right-4
-                    top-4
-                    flex
-                    h-8
-                    w-8
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-cyan-400
-                    text-black
-                  "
-                >
-
-                  <Check size={16} />
-
-                </div>
-
-              )}
-
-              <div
-                className="
-                  flex
-                  h-14
-                  w-14
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  bg-cyan-500/10
-                "
-              >
-
-                <Icon
-                  size={24}
-                  className="text-cyan-400"
-                />
-
-              </div>
-
-              <div className="mt-5">
-
-                <h3 className="text-lg font-bold">
-                  {item.name}
-                </h3>
-
-                <p className="mt-2 text-sm text-slate-500">
-                  {item.description}
-                </p>
-
-              </div>
-
-            </button>
-
-          );
-
-        })}
-
-      </div>
-
-      {/* FOOTER */}
-
-      <div
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
         className="
           flex
+          h-14
+          w-full
           items-center
           justify-between
-          rounded-2xl
+          rounded-xl
           border
           border-slate-800
           bg-slate-900
-          px-5
-          py-4
+          px-4
+          transition-all
+          duration-200
+          hover:border-cyan-500
         "
       >
+        <div className="flex items-center gap-3">
+          <SelectedIcon size={18} className="text-cyan-400" />
 
-        <span className="text-sm text-slate-400">
-          Selected Platform
-        </span>
+          <span className="font-medium text-white">
+            {selectedPlatform.name}
+          </span>
+        </div>
 
-        <span
+        <ChevronDown
+          size={18}
+          className={`
+            transition-transform
+            duration-300
+
+            ${open ? "rotate-180" : ""}
+          `}
+        />
+      </button>
+      {open && (
+        <div
           className="
+            absolute
+            left-0
+            right-0
+            top-16
+            z-50
+            overflow-hidden
             rounded-xl
-            bg-cyan-500/10
-            px-3
-            py-1
-            text-sm
-            font-semibold
-            text-cyan-400
+            border
+            border-slate-800
+            bg-slate-900
+            shadow-2xl
+            animate-in
+            fade-in
+            zoom-in-95
+            duration-200
           "
         >
-          {
-            PLATFORMS.find(
-              (item) =>
-                item.id === selected
-            )?.name
-          }
-        </span>
+          {PLATFORMS.map((item) => {
+            const Icon = item.icon;
 
-      </div>
+            const active = selected === item.id;
 
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelect(item.id)}
+                className="
+                  flex
+                  w-full
+                  items-center
+                  justify-between
+                  px-4
+                  py-3
+                  transition-colors
+                  duration-200
+                  hover:bg-cyan-500/10
+                "
+              >
+                <div className="flex items-center gap-3">
+                  <Icon
+                    size={18}
+                    className="
+                      text-cyan-400
+                    "
+                  />
+
+                  <span
+                    className={`
+                      font-medium
+
+                      ${active ? "text-cyan-400" : "text-white"}
+                    `}
+                  >
+                    {item.name}
+                  </span>
+                </div>
+
+                {active && (
+                  <Check
+                    size={16}
+                    className="
+                      text-cyan-400
+                    "
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

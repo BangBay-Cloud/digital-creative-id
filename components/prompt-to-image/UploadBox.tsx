@@ -112,8 +112,8 @@ export default function UploadBox({
               <div
                 className="
                   flex
-                  h-10
-                  w-10
+                  h-12
+                  w-12
                   items-center
                   justify-center
                   rounded-xl
@@ -123,7 +123,9 @@ export default function UploadBox({
                 <ImagePlus size={20} className="text-cyan-400" />
               </div>
 
-              <p className="mt-4 text-xs font-medium text-white">Tambah</p>
+              <p className="mt-2 text-lg font-medium text-white">
+                Upload Image
+              </p>
             </div>
 
             <input

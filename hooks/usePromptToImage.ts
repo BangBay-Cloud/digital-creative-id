@@ -3,9 +3,9 @@
 //============== Import ==============//
 
 import { useState } from "react";
-
+import { toast } from "sonner";
 import { MODELS } from "@/constants/models";
-import { PromptModelId } from "@/types/prompt-to-image";
+import { ModelId } from "@/types/model";
 
 //============== Hook ==============//
 
@@ -52,8 +52,7 @@ export function usePromptToImage() {
 
   //============== Model ==============//
 
-  const [selectedModelId, setSelectedModelId] =
-    useState<PromptModelId>("nano-banana-v1");
+  const [selectedModelId, setSelectedModelId] = useState<ModelId>(MODELS[0].id);
 
   const selectedModel =
     MODELS.find((model) => model.id === selectedModelId) || MODELS[0];
@@ -80,28 +79,40 @@ export function usePromptToImage() {
     setResultImage(null);
 
     setIsGenerating(false);
+
+    toast.success("Reset completed");
   }
 
   //============== Delete Result ==============//
 
   function deleteResult() {
     setResultImage(null);
+
+    toast.success("Result deleted");
   }
 
   //============== Copy Prompt ==============//
 
   async function copyPrompt() {
-    if (!prompt.trim()) return;
+    if (!prompt.trim()) {
+      toast.warning("Prompt is required");
+
+      return;
+    }
 
     await navigator.clipboard.writeText(prompt);
 
-    alert("Prompt berhasil disalin.");
+    toast.success("Prompt copied successfully");
   }
 
   //============== Download Image ==============//
 
   async function downloadImage() {
-    if (!resultImage) return;
+    if (!resultImage) {
+      toast.warning("No image available");
+
+      return;
+    }
 
     const response = await fetch(resultImage);
 
@@ -122,19 +133,21 @@ export function usePromptToImage() {
     document.body.removeChild(link);
 
     URL.revokeObjectURL(url);
+
+    toast.success("Image downloaded");
   }
 
   //============== Generate ==============//
 
   async function generate() {
     if (currentToken < cost) {
-      alert("Token tidak cukup");
+      toast.error("Insufficient token");
 
       return;
     }
 
     if (!prompt.trim()) {
-      alert("Prompt wajib diisi");
+      toast.warning("Prompt is required");
 
       return;
     }
@@ -154,11 +167,11 @@ export function usePromptToImage() {
       cost,
     });
 
-    // Dummy Result
-
-    setResultImage("https://placehold.co/1024x1024/png");
+    setResultImage("https://placehold.co/1020x1020/png");
 
     setIsGenerating(false);
+
+    toast.success("Image generated successfully");
   }
 
   //============== Return ==============//

@@ -15,7 +15,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 
 //======== Image To Video ========//
 
-import UploadCard from "@/components/image-to-video/UploadCard";
+import ReferenceGallery from "@/components/image-to-video/ReferenceGallery";
 import ModelSelector from "@/components/image-to-video/ModelSelector";
 import PromptBox from "@/components/image-to-video/PromptBox";
 import DurationSelector from "@/components/image-to-video/DurationSelector";
@@ -40,6 +40,11 @@ export default function ImageToVideoPage() {
     // Token
 
     currentToken,
+
+    // Model
+
+    selectedModelId,
+    setSelectedModelId,
 
     // Prompt
 
@@ -114,12 +119,12 @@ export default function ImageToVideoPage() {
             <FormSection title="AI Model">
               <ModelSelector
                 models={MODELS}
-                value={MODELS[0].id}
-                onChange={() => {}}
+                value={selectedModelId}
+                onChange={setSelectedModelId}
               />
             </FormSection>
 
-            <UploadCard
+            <ReferenceGallery
               referenceImages={referenceImages}
               addReferenceImage={addReferenceImage}
               removeReferenceImage={removeReferenceImage}

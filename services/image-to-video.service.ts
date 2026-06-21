@@ -1,4 +1,4 @@
-export interface GenerateVideoRequest {
+export interface ImageToVideoRequest {
   image: File | null;
 
   prompt: string;
@@ -8,7 +8,7 @@ export interface GenerateVideoRequest {
   aspectRatio: string;
 }
 
-export interface GenerateVideoResponse {
+export interface ImageToVideoResponse {
   success: boolean;
 
   videoUrl: string;
@@ -17,15 +17,11 @@ export interface GenerateVideoResponse {
 }
 
 class ImageToVideoService {
-  async generate(
-    data: GenerateVideoRequest
-  ): Promise<GenerateVideoResponse> {
+  async generate(data: ImageToVideoRequest): Promise<ImageToVideoResponse> {
     try {
       // simulasi request API
 
-      await new Promise((resolve) =>
-        setTimeout(resolve, 3000)
-      );
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
       return {
         success: true,
@@ -39,14 +35,10 @@ class ImageToVideoService {
 
         videoUrl: "",
 
-        message:
-          error instanceof Error
-            ? error.message
-            : "Unknown Error",
+        message: error instanceof Error ? error.message : "Unknown Error",
       };
     }
   }
 }
 
-export const imageToVideoService =
-  new ImageToVideoService();
+export const imageToVideoService = new ImageToVideoService();

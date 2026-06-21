@@ -4,8 +4,10 @@
 
 import { useState } from "react";
 
+import { toast } from "sonner";
+
 import { MODELS } from "@/constants/models";
-import { PromptModelId } from "@/types/prompt-to-image";
+import { ModelId } from "@/types/model";
 
 import { imageToVideoService } from "@/services/image-to-video.service";
 
@@ -18,9 +20,7 @@ export function useImageToVideo() {
 
   //============== Model ==============//
 
-  const [selectedModelId, setSelectedModelId] = useState<PromptModelId>(
-    MODELS[0].id as PromptModelId,
-  );
+  const [selectedModelId, setSelectedModelId] = useState<ModelId>(MODELS[0].id);
 
   const selectedModel =
     MODELS.find((model) => model.id === selectedModelId) ?? MODELS[0];
@@ -32,13 +32,21 @@ export function useImageToVideo() {
   function addReferenceImage(file: File | null) {
     if (!file) return;
 
-    if (referenceImages.length >= 3) return;
+    if (referenceImages.length >= 3) {
+      toast.warning("Maximum 3 reference images");
+
+      return;
+    }
 
     setReferenceImages((prev) => [...prev, file]);
+
+    toast.success("Reference image added");
   }
 
   function removeReferenceImage(index: number) {
     setReferenceImages((prev) => prev.filter((_, i) => i !== index));
+
+    toast.success("Reference image removed");
   }
 
   //============== Prompt ==============//
@@ -75,15 +83,25 @@ export function useImageToVideo() {
   //============== Copy Prompt ==============//
 
   async function copyPrompt() {
-    if (!prompt.trim()) return;
+    if (!prompt.trim()) {
+      toast.warning("Prompt is required");
+
+      return;
+    }
 
     await navigator.clipboard.writeText(prompt);
+
+    toast.success("Prompt copied successfully");
   }
 
   //============== Download Video ==============//
 
   async function downloadVideo() {
-    if (!resultVideo) return;
+    if (!resultVideo) {
+      toast.warning("No video available");
+
+      return;
+    }
 
     const response = await fetch(resultVideo);
 
@@ -104,31 +122,46 @@ export function useImageToVideo() {
     document.body.removeChild(link);
 
     URL.revokeObjectURL(url);
+
+    toast.success("Video downloaded");
   }
 
   //============== Delete Result ==============//
 
   function deleteResult() {
     setResultVideo(null);
+
+    toast.success("Result deleted");
   }
 
   //============== Generate ==============//
 
   async function generate() {
-    if (isGenerating) return;
+    if (isGenerating) {
+      return;
+    }
 
     if (!referenceImages.length) {
       setError("Reference image wajib diupload.");
+
+      toast.warning("Reference image is required");
+
       return;
     }
 
     if (!prompt.trim()) {
       setError("Prompt wajib diisi.");
+
+      toast.warning("Prompt is required");
+
       return;
     }
 
     if (currentToken < cost) {
       setError("Token tidak cukup.");
+
+      toast.error("Insufficient token");
+
       return;
     }
 
@@ -153,11 +186,17 @@ export function useImageToVideo() {
         setResultVideo(response.videoUrl);
 
         setCurrentToken((prev) => prev - cost);
+
+        toast.success("Video generated successfully");
       } else {
         setError(response.message || "Generate video gagal.");
+
+        toast.error("Generate video failed");
       }
     } catch {
       setError("Terjadi kesalahan pada server.");
+
+      toast.error("Server error");
     } finally {
       setIsGenerating(false);
     }
@@ -180,7 +219,9 @@ export function useImageToVideo() {
 
     setIsGenerating(false);
 
-    setSelectedModelId(MODELS[0].id as PromptModelId);
+    setSelectedModelId(MODELS[0].id);
+
+    toast.success("Reset completed");
   }
 
   //============== Return ==============//

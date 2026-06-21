@@ -5,6 +5,147 @@
 
 ---
 
+🚨 AI GOLDEN RULE
+
+1. JANGAN BERASUMSI.
+2. BACA MASTER RULES.
+3. BACA MASTER VISUAL (Prompt To Image).
+4. Copy Visual.
+5. Customize Logic.
+6. Jangan membuat struktur baru tanpa alasan.
+7. Jangan membuat nama file baru jika fungsi sama.
+8. Ikuti Feature First.
+9. Full Code jika diminta Full Code.
+10. Baru Coding.
+
+---
+
+# 🚨 WAJIB RULES (AI DEVELOPMENT)
+
+## 📌 Aturan Utama
+
+AI WAJIB mengikuti aturan berikut tanpa pengecualian.
+
+### 1. Membaca File
+
+- WAJIB membaca seluruh file yang user kirim.
+- DILARANG menjawab berdasarkan asumsi.
+- DILARANG membuat struktur sendiri tanpa melihat file yang ada.
+
+---
+
+### 2. Perbaikan
+
+Sebelum mengirim kode, AI WAJIB:
+
+- Memperbaiki Bug
+- Memperbaiki Logic
+- Memperbaiki UI
+- Memperbaiki UX
+- Memastikan konsisten dengan MASTER VISUAL
+
+AI tidak boleh hanya menjawab satu masalah jika masih ada masalah lain yang terlihat pada file tersebut.
+
+---
+
+### 3. FULL FILE
+
+Jika user menulis:
+
+📁 nama-file
+
+❌ Hapus semua
+
+✅ Full Code
+
+Maka AI WAJIB:
+
+- Mengirim 1 file penuh.
+- Sudah termasuk semua update.
+- Sudah termasuk semua perbaikan.
+- Sudah siap di-copy dan di-paste.
+
+---
+
+### 4. DILARANG PARTIAL CODE
+
+AI DILARANG:
+
+- Mengirim potongan kode.
+- Mengirim snippet.
+- Mengirim hanya function tertentu.
+- Mengirim hanya sebagian component.
+
+---
+
+### 5. DILARANG MENYURUH MENCARI BARIS
+
+AI DILARANG memberikan instruksi seperti:
+
+❌ Cari baris 120
+❌ Cari function generate()
+❌ Ganti bagian ini
+❌ Tambahkan di bawah ini
+
+Semua perubahan harus diberikan dalam bentuk FULL FILE.
+
+---
+
+### 6. DILARANG UPDATE SEDIKIT-SEDIKIT
+
+AI DILARANG meminta user:
+
+- Ganti satu class
+- Ganti satu function
+- Ganti sedikit kode
+
+Semua update harus langsung berupa FULL FILE.
+
+---
+
+# 📄 FILE PANJANG
+
+Jika file melebihi batas pengiriman ChatGPT:
+
+📁 nama-file
+❌ Hapus semua
+✅ Part 1/3
+↓
+(User berhenti)
+↓
+AI hanya membalas:
+lanjut
+↓
+✅ Part 2/3
+↓
+(User berhenti)
+↓
+AI hanya membalas:
+lanjut
+↓
+✅ Part 3/3
+
+Setelah Part terakhir selesai, file harus dapat langsung digunakan tanpa ada potongan yang hilang.
+
+---
+
+# 🎯 GOAL
+
+Developer dapat:
+
+- Copy
+- Paste
+- Save
+- Run
+
+tanpa mencari baris, tanpa menggabungkan snippet, tanpa menebak posisi kode.
+
+Quality > Speed
+Consistency > Quantity
+Copy Visual, Customize Logic.
+
+---
+
 ## 📋 DAFTAR ISI
 
 1. [STATUS PROJECT & LOCK MODULE](#1-status-project--lock-module)
@@ -100,7 +241,165 @@ Selalu gunakan workflow berikut tanpa melompati tahapan:
 - **Chat Rule:** Saat membuka chat baru, gunakan format:
   > _"Abu, baca: PROJECT_PLAN.md, CHANGELOG.md, ROADMAP.md, struktur.txt, TEAM_RULE.md lalu lanjutkan milestone aktif."_
 
+### 🏆 2.9 MASTER GENERATOR RULE (WAJIB)
+
+#### 🎯 Core Principle
+
+> **Copy Visual, Customize Logic.**
+
+Semua Generator WAJIB menggunakan Prompt To Image sebagai MASTER VISUAL.
+
 ---
+
+### 🎨 MASTER VISUAL (WAJIB SAMA)
+
+Generator berikut:
+
+- Prompt To Image
+- Image To Video
+- Motion Video
+- Storyboard
+
+WAJIB memiliki:
+
+✅ UI Layout
+✅ UX Flow
+✅ Spacing
+✅ Border Radius
+✅ Padding
+✅ Width & Height
+✅ Action Button
+✅ Empty State
+✅ Loading State
+✅ Preview Layout
+
+Tujuan:
+
+User harus merasakan semua Generator berasal dari satu Design System.
+
+---
+
+### ⚙️ CUSTOMIZE LOGIC (BOLEH BERBEDA)
+
+Yang BOLEH berbeda:
+
+- Hook
+- Service
+- API
+- Business Logic
+- AI Model
+- Duration
+- Aspect Ratio
+- Result Type
+- Prompt Type
+
+Visual tidak boleh berubah hanya karena Logic berbeda.
+
+---
+
+### 📂 MASTER COMPONENT NAME
+
+Jika Prompt To Image mempunyai file:
+
+UploadBox.tsx
+PromptBox.tsx
+GenerateButton.tsx
+ModelSelector.tsx
+ResultPreview.tsx
+
+Maka Generator lain WAJIB menggunakan nama file yang sama apabila fungsi visualnya sama.
+
+❌ Salah
+
+UploadCard.tsx
+ImageUpload.tsx
+ProductUpload.tsx
+ReferenceCard.tsx
+
+✅ Benar
+
+UploadBox.tsx
+PromptBox.tsx
+GenerateButton.tsx
+ResultPreview.tsx
+
+---
+
+### 📏 VISUAL FIRST
+
+Sebelum membuat atau mengubah file, WAJIB melakukan:
+
+Prompt To Image
+↓
+Bandingkan
+↓
+Copy Visual
+↓
+Customize Logic
+↓
+Testing
+↓
+Mini Audit
+
+DILARANG membuat ukuran, spacing, radius atau layout baru tanpa alasan yang jelas.
+
+---
+
+### 🧩 FEATURE FIRST
+
+Jika komponen hanya digunakan oleh satu fitur:
+
+components/prompt-to-image/
+components/image-to-video/
+components/motion-video/
+components/storyboard/
+Tetap berada di folder fitur.
+
+JANGAN dipindahkan ke components/ui/ hanya karena tampilannya mirip.
+
+---
+
+### 🔍 BEFORE CODING CHECKLIST
+
+Sebelum coding AI WAJIB bertanya pada dirinya sendiri:
+
+□ Apakah file ini sudah ada di Prompt To Image?
+□ Apakah nama filenya sudah sama?
+□ Apakah spacing sudah sama?
+□ Apakah radius sudah sama?
+□ Apakah layout sudah sama?
+□ Apakah ukuran sudah sama?
+
+Jika salah satu belum sama:
+
+➡️ WAJIB mengikuti MASTER VISUAL terlebih dahulu.
+
+---
+
+### 🚫 DILARANG
+
+- Membuat nama file baru tanpa alasan.
+- Membuat struktur folder baru tanpa kebutuhan nyata.
+- Memindahkan komponen hanya karena ingin reusable.
+- Mengubah MASTER VISUAL pada Prompt To Image.
+- Memberikan partial code jika user meminta Full Code.
+
+---
+
+### ✅ GOAL
+
+Developer harus dapat:
+
+- Menemukan file dalam < 10 detik.
+- Membandingkan Prompt To Image ↔ Generator lain dalam < 1 menit.
+- Memperbaiki bug visual tanpa mencari ke folder lain.
+
+Quality > Speed
+Consistency > Quantity
+Architecture > Shortcut
+Production Ready > Prototype
+
+Copy Visual, Customize Logic.
 
 ## 3. PROJECT ROADMAP
 

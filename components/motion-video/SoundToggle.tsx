@@ -1,15 +1,23 @@
 "use client";
 
+//============== Import ==============//
+
 import { Volume2 } from "lucide-react";
-import { useState } from "react";
 
-export default function SoundToggle() {
-  const [enabled, setEnabled] = useState(true);
+//============== Types ==============//
 
+interface SoundToggleProps {
+  value: boolean;
+  onChange: (value: boolean) => void;
+}
+
+//============== Component ==============//
+
+export default function SoundToggle({ value, onChange }: SoundToggleProps) {
   return (
     <button
       type="button"
-      onClick={() => setEnabled(!enabled)}
+      onClick={() => onChange(!value)}
       className="
         flex
         w-full
@@ -29,7 +37,7 @@ export default function SoundToggle() {
         <Volume2 size={18} className="text-cyan-400" />
 
         <div className="text-left">
-          <p className="font-medium">Keep Original Sound</p>
+          <p className="font-medium text-white">Keep Original Sound</p>
 
           <p className="text-xs text-slate-500">
             Preserve audio from reference video
@@ -44,7 +52,7 @@ export default function SoundToggle() {
           rounded-full
           transition-all
 
-          ${enabled ? "bg-cyan-500" : "bg-slate-700"}
+          ${value ? "bg-cyan-500" : "bg-slate-700"}
         `}
       >
         <div
@@ -56,7 +64,7 @@ export default function SoundToggle() {
             bg-white
             transition-all
 
-            ${enabled ? "translate-x-5" : "translate-x-0.5"}
+            ${value ? "translate-x-5" : "translate-x-0.5"}
           `}
         />
       </div>

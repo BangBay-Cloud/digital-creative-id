@@ -1,243 +1,168 @@
 "use client";
 
-import {
-  Check,
-  Sparkles,
-  Camera,
-  Clapperboard,
-  ShoppingBag,
-} from "lucide-react";
+//============== Import ==============//
 
-import { useState } from "react";
+import { ChevronDown, Check } from "lucide-react";
+
+import { useEffect, useRef, useState } from "react";
+
+//============== Types ==============//
 
 interface StyleSelectorProps {
   value?: string;
   onChange?: (value: string) => void;
 }
 
+//============== Data ==============//
+
 const STYLES = [
   {
     id: "ugc",
     name: "UGC",
-    description: "Natural creator style",
-    icon: Camera,
   },
   {
     id: "affiliate",
     name: "Affiliate",
-    description: "High conversion selling",
-    icon: ShoppingBag,
   },
   {
     id: "cinematic",
     name: "Cinematic",
-    description: "Premium commercial",
-    icon: Clapperboard,
   },
   {
     id: "viral",
     name: "Viral",
-    description: "Fast hook & engagement",
-    icon: Sparkles,
   },
 ];
+
+//============== Component ==============//
 
 export default function StyleSelector({
   value = "ugc",
   onChange,
 }: StyleSelectorProps) {
-  const [selected, setSelected] =
-    useState(value);
+  const [selected, setSelected] = useState(value);
 
-  function handleSelect(id: string) {
-    setSelected(id);
+  const [open, setOpen] = useState(false);
 
-    onChange?.(id);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  function handleSelect(style: string) {
+    setSelected(style);
+
+    onChange?.(style);
+
+    setOpen(false);
   }
 
+  const selectedLabel =
+    STYLES.find((item) => item.id === selected)?.name ?? "UGC";
+
   return (
-    <div className="space-y-4">
-
-      {/* HEADER */}
-
-      <div>
-
-        <p
-          className="
-            text-xs
-            uppercase
-            tracking-[0.3em]
-            text-cyan-400
-          "
-        >
-          STYLE
-        </p>
-
-        <h2
-          className="
-            mt-2
-            text-2xl
-            font-bold
-          "
-        >
-          Story Style
-        </h2>
-
-        <p className="mt-2 text-sm text-slate-500">
-          Pilih gaya storyboard yang akan
-          digunakan AI untuk membuat visual,
-          dialog, dan alur video.
-        </p>
-
-      </div>
-
-      {/* GRID */}
-
-      <div className="grid grid-cols-2 gap-4">
-
-        {STYLES.map((item) => {
-
-          const Icon = item.icon;
-
-          const active =
-            selected === item.id;
-
-          return (
-
-            <button
-              key={item.id}
-              type="button"
-              onClick={() =>
-                handleSelect(item.id)
-              }
-              className={`
-                relative
-                overflow-hidden
-                rounded-3xl
-                border
-                p-5
-                text-left
-                transition-all
-                duration-300
-
-                ${
-                  active
-                    ? "border-cyan-500 bg-cyan-500/10"
-                    : "border-slate-800 bg-slate-950 hover:border-cyan-500/50"
-                }
-              `}
-            >
-
-              {/* ACTIVE */}
-
-              {active && (
-
-                <div
-                  className="
-                    absolute
-                    right-4
-                    top-4
-                    flex
-                    h-8
-                    w-8
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-cyan-400
-                    text-black
-                  "
-                >
-
-                  <Check size={16} />
-
-                </div>
-
-              )}
-
-              {/* ICON */}
-
-              <div
-                className="
-                  flex
-                  h-14
-                  w-14
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  bg-cyan-500/10
-                "
-              >
-
-                <Icon
-                  size={24}
-                  className="text-cyan-400"
-                />
-
-              </div>
-
-              {/* CONTENT */}
-
-              <div className="mt-5">
-
-                <h3 className="text-lg font-bold">
-                  {item.name}
-                </h3>
-
-                <p className="mt-2 text-sm text-slate-500">
-                  {item.description}
-                </p>
-
-              </div>
-
-            </button>
-
-          );
-
-        })}
-
-      </div>
-
-      {/* FOOTER */}
-
-      <div
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
         className="
           flex
+          h-14
+          w-full
           items-center
           justify-between
-          rounded-2xl
+          rounded-xl
           border
           border-slate-800
           bg-slate-900
-          px-5
-          py-4
+          px-4
+          text-left
+          transition-all
+          duration-200
+          hover:border-cyan-500
         "
       >
+        <span className="font-medium text-white">{selectedLabel}</span>
 
-        <span className="text-sm text-slate-400">
-          Selected Style
-        </span>
+        <ChevronDown
+          size={18}
+          className={`
+            transition-transform
+            duration-300
 
-        <span
+            ${open ? "rotate-180" : ""}
+          `}
+        />
+      </button>
+      {open && (
+        <div
           className="
+            absolute
+            left-0
+            right-0
+            top-16
+            z-50
+            overflow-hidden
             rounded-xl
-            bg-cyan-500/10
-            px-3
-            py-1
-            text-sm
-            font-semibold
-            text-cyan-400
+            border
+            border-slate-800
+            bg-slate-900
+            shadow-2xl
+            animate-in
+            fade-in
+            zoom-in-95
+            duration-200
           "
         >
-          {
-            STYLES.find(
-              (item) =>
-                item.id === selected
-            )?.name
-          }
-        </span>
+          {STYLES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelect(item.id)}
+              className="
+                flex
+                w-full
+                items-center
+                justify-between
+                px-4
+                py-3
+                text-left
+                transition-colors
+                duration-200
+                hover:bg-cyan-500/10
+              "
+            >
+              <span
+                className={`
+                  font-medium
 
-      </div>
+                  ${selected === item.id ? "text-cyan-400" : "text-white"}
+                `}
+              >
+                {item.name}
+              </span>
 
+              {selected === item.id && (
+                <Check size={16} className="text-cyan-400" />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

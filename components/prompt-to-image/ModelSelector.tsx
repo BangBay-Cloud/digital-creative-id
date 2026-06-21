@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { MODELS } from "@/constants/models";
-import { PromptModelId } from "@/types/prompt-to-image";
+import { ModelId } from "@/types/model";
 
 interface ModelSelectorProps {
-  selectedModelId: PromptModelId;
-  onChange: (value: PromptModelId) => void;
+  selectedModelId: ModelId;
+  onChange: (value: ModelId) => void;
 }
 
 export default function ModelSelector({

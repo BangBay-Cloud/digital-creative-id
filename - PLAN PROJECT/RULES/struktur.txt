@@ -1,3 +1,4 @@
+# LOCK STRUCTURE
 AI-STUDIO/
 │
 ├── app/
@@ -99,22 +100,23 @@ AI-STUDIO/
 │   │   ├── UploadBox.tsx
 │   │   ├── ReferenceGallery.tsx
 │   │   ├── LoadingState.tsx
-│   │   └── ResultCard.tsx
+│   │   └── ResultPreview.tsx
 │   │
 │   ├── image-to-video/
-│   │   ├── UploadCard.tsx
+│   │   ├── UploadBox.tsx
 │   │   ├── PromptBox.tsx
 │   │   ├── DurationSelector.tsx
 │   │   ├── AspectRatio.tsx
 │   │   ├── GenerateButton.tsx
 │   │   ├── ModelSelector.tsx
+│   │   ├── ReferenceGallery.tsx
 │   │   └── ResultPreview.tsx
 │   │
 │   ├── motion-video/
 │   │   ├── ModelSelector.tsx
 │   │   ├── ModeSelector.tsx
 │   │   ├── OrientationSelector.tsx
-│   │   ├── ImageUpload.tsx
+│   │   ├── UploadBox.tsx
 │   │   ├── VideoUpload.tsx
 │   │   ├── PromptBox.tsx
 │   │   ├── SoundToggle.tsx
@@ -123,12 +125,12 @@ AI-STUDIO/
 │   │   └── CostPreview.tsx
 │   │
 │   ├── storyboard/
-│   │   ├── ProductUpload.tsx
+│   │   ├── UploadBox.tsx
 │   │   ├── ProductInfo.tsx
 │   │   ├── PlatformSelector.tsx
 │   │   ├── DurationSelector.tsx
 │   │   ├── StyleSelector.tsx
-│   │   ├── StoryboardPreview.tsx
+│   │   ├── ResultPreview.tsx
 │   │   └── GenerateButton.tsx
 │   │
 │   ├── billing/
@@ -144,6 +146,16 @@ AI-STUDIO/
 │       ├── HistoryTable.tsx
 │       └── EmptyState.tsx
 │
+├── providers/
+│   │  
+│   ├── openai.provider.ts
+│   ├── gemini.provider.ts
+│   ├── nano-banana.provider.ts
+│   ├── flux.provider.ts
+│   ├── recraft.provider.ts
+│   ├── veo.provider.ts
+│   └── kling.provider.ts
+│  
 ├── config/
 │   │
 │   ├── token-cost.ts
@@ -151,43 +163,59 @@ AI-STUDIO/
 │
 ├── constants/
 │   │
-│   ├── routes.ts
-│   ├── menu.ts
-│   └── models.ts
+│   ├── menu.ts 
+│   ├── models.ts 
+│   ├── routes.ts 
+│   ├── aspect-ratio.ts 
+│   ├── duration.ts  
+│   ├── mode.ts 
+│   ├── orientation.ts 
+│   └── platform.ts
 │
 ├── hooks/
 │   │
-│   ├── useAuth.ts
-│   ├── useWallet.ts
-│   ├── useToken.ts
-│   ├── useStoryboard.ts
-│   ├── useImageToVideo.ts
-│   ├── usePromptToImage.ts
-│   └── useMotionVideo.ts
+│   ├── useAuth.ts 
+│   ├── useWallet.ts 
+│   ├── useToken.ts 
+│   ├── usePromptToImage.ts 
+│   ├── useImageToVideo.ts 
+│   ├── useMotionVideo.ts 
+│   └── useStoryboard.ts
 │
 ├── lib/
 │   │
 │   ├── supabase.ts
-│   ├── openai.ts
-│   ├── gemini.ts
-│   └── utils.ts
+│   │ 
+│   └── utils/
+│       ├── copy.ts 
+│       ├── date.ts 
+│       ├── download.ts 
+│       ├── format.ts 
+│       ├── token.ts 
+│       └── index.ts
 │
 ├── services/
 │   │
-│   ├── history.service.ts
-│   ├── prompt-to-image.service.ts
-│   ├── image-to-video.service.ts
-│   ├── storyboard.service.ts
-│   ├── token.service.ts
-│   └── wallet.service.ts
+│   ├── prompt-to-image.service.ts 
+│   ├── image-to-video.service.ts 
+│   ├── motion-video.service.ts 
+│   ├── storyboard.service.ts 
+│   ├── token.service.ts 
+│   ├── wallet.service.ts 
+│   ├── history.service.ts 
+│   └── billing.service.ts
 │
 ├── types/
 │   │
-│   ├── prompt-to-image.ts
-│   ├── image-to-video.ts (nanti)
-│   ├── user.ts
-│   ├── wallet.ts
-│   └── transaction.ts
+│   ├── api.ts 
+│   ├── image.ts 
+│   ├── model.ts 
+│   ├── prompt.ts 
+│   ├── storyboard.ts 
+│   ├── transaction.ts 
+│   ├── user.ts 
+│   ├── video.ts 
+│   └── wallet.ts
 │
 ├── public/
 │   │
@@ -195,11 +223,23 @@ AI-STUDIO/
 │   ├── icons/
 │   └── logo/
 │
-├── PROJECT_PLAN.md
-│
-├── package.json
-├── tsconfig.json
-├── next.config.ts
-└── README.md
+├── PROJECT_PLAN.md 
+├── README.md 
+├── package.json 
+├── tsconfig.json 
+└── next.config.ts
+
 
 Link Animasi Loading : https://epic-spinners.vuestic.dev/
+Obrolan PROJECT #01 : https://chatgpt.com/c/6a22a1b2-06b0-83ec-9ea2-fca184fa4aa0
+
+Alasannya:
+
+✅ Clean Architecture
+✅ Feature Based
+✅ Mudah maintenance
+✅ Mudah scaling
+✅ Mudah menambah AI Provider
+✅ Tidak ada duplicate layer
+✅ Next.js friendly
+✅ Enterprise Ready

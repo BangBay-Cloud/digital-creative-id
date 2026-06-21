@@ -1,33 +1,33 @@
 "use client";
 
+//============== Import ==============//
+
+import { AIModel, ModelId } from "@/types/model";
 import Select from "@/components/ui/Select";
 
-export default function ModelSelector() {
+//============== Types ==============//
+
+interface ModelSelectorProps {
+  models: AIModel[];
+  value: ModelId;
+  onChange: (value: ModelId) => void;
+}
+
+//============== Component ==============//
+
+export default function ModelSelector({
+  models,
+  value,
+  onChange,
+}: ModelSelectorProps) {
   return (
     <Select
-      defaultValue="kling-3-motion"
-      options={[
-        {
-          value: "kling-3-motion",
-          label: "Kling 3.0 Motion Control",
-        },
-        {
-          value: "kling-2.1",
-          label: "Kling 2.1",
-        },
-        {
-          value: "hailuo-motion",
-          label: "Hailuo Motion",
-        },
-        {
-          value: "veo-motion",
-          label: "Google Veo Motion",
-        },
-        {
-          value: "wan-motion",
-          label: "Wan Motion",
-        },
-      ]}
+      value={value}
+      onChange={(selectedValue) => onChange(selectedValue as ModelId)}
+      options={models.map((model) => ({
+        value: model.id,
+        label: `${model.name} (${model.cost} Token)`,
+      }))}
     />
   );
 }

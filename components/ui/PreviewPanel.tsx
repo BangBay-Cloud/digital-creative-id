@@ -50,7 +50,16 @@ export default function PreviewPanel({
         {action}
       </div>
 
-      <div className="flex-1 p-5">{children}</div>
+      <div
+        className="
+    min-h-0
+    flex-1
+    overflow-hidden
+    p-5
+  "
+      >
+        {children}
+      </div>
     </div>
   );
 }

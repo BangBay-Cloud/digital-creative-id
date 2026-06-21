@@ -1,11 +1,23 @@
 "use client";
 
+//============== Import ==============//
+
 import { Sparkles, Wand2 } from "lucide-react";
-import { useState } from "react";
 
-export default function PromptBox() {
-  const [prompt, setPrompt] = useState("");
+//============== Constant ==============//
 
+const MAX_CHAR = 2000;
+
+//============== Types ==============//
+
+interface PromptBoxProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+//============== Component ==============//
+
+export default function PromptBox({ value, onChange }: PromptBoxProps) {
   return (
     <div
       className="
@@ -20,8 +32,12 @@ export default function PromptBox() {
       "
     >
       <textarea
-        value={prompt}
-        onChange={(e) => setPrompt(e.target.value)}
+        value={value}
+        onChange={(e) => {
+          if (e.target.value.length <= MAX_CHAR) {
+            onChange(e.target.value);
+          }
+        }}
         placeholder="Describe the motion...
 
 Example :
@@ -57,7 +73,7 @@ The character walks naturally toward the camera while smiling softly. Hair moves
           <Sparkles size={16} className="text-cyan-400" />
 
           <p className="text-xs text-slate-500">
-            {prompt.length} / 2000 Characters
+            {value.length} / {MAX_CHAR} Characters
           </p>
         </div>
 
