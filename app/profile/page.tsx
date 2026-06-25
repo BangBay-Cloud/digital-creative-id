@@ -2,28 +2,16 @@
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
-import {
-  User,
-  Mail,
-  Shield,
-  Sparkles,
-  ImageIcon,
-  Clock3,
-} from "lucide-react";
+import { User, Mail, Shield, Sparkles, ImageIcon, Clock3 } from "lucide-react";
 
 export default function ProfilePage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
-
         {/* HEADER */}
 
         <div className="flex items-center gap-3">
-
-          <User
-            size={20}
-            className="text-cyan-400"
-          />
+          <User size={20} className="text-cyan-400" />
 
           <h1
             className="
@@ -33,7 +21,6 @@ export default function ProfilePage() {
           >
             Profil Saya
           </h1>
-
         </div>
 
         {/* PROFILE CARD */}
@@ -48,7 +35,6 @@ export default function ProfilePage() {
           "
         >
           <div className="flex items-center gap-5">
-
             {/* AVATAR */}
 
             <div
@@ -64,16 +50,12 @@ export default function ProfilePage() {
                 border-cyan-500/20
               "
             >
-              <User
-                size={36}
-                className="text-cyan-400"
-              />
+              <User size={36} className="text-cyan-400" />
             </div>
 
             {/* INFO */}
 
             <div>
-
               <h2
                 className="
                   text-xl
@@ -83,12 +65,8 @@ export default function ProfilePage() {
                 Digital Creative User
               </h2>
 
-              <p className="text-slate-400">
-                user@email.com
-              </p>
-
+              <p className="text-slate-400">user@email.com</p>
             </div>
-
           </div>
         </div>
 
@@ -114,29 +92,17 @@ export default function ProfilePage() {
           </h3>
 
           <div className="space-y-4">
-
             <div className="flex items-center gap-3">
-              <Mail
-                size={16}
-                className="text-cyan-400"
-              />
+              <Mail size={16} className="text-cyan-400" />
 
-              <span className="text-slate-300">
-                user@email.com
-              </span>
+              <span className="text-slate-300">user@email.com</span>
             </div>
 
             <div className="flex items-center gap-3">
-              <Shield
-                size={16}
-                className="text-cyan-400"
-              />
+              <Shield size={16} className="text-cyan-400" />
 
-              <span className="text-slate-300">
-                Akun Aktif
-              </span>
+              <span className="text-slate-300">Akun Aktif</span>
             </div>
-
           </div>
         </div>
 
@@ -159,11 +125,8 @@ export default function ProfilePage() {
             "
           >
             <div className="flex items-center justify-between">
-
               <div>
-                <p className="text-slate-500 text-sm">
-                  Total Generate
-                </p>
+                <p className="text-slate-500 text-sm">Total Generate</p>
 
                 <h3
                   className="
@@ -176,11 +139,7 @@ export default function ProfilePage() {
                 </h3>
               </div>
 
-              <ImageIcon
-                size={24}
-                className="text-cyan-400"
-              />
-
+              <ImageIcon size={24} className="text-cyan-400" />
             </div>
           </div>
 
@@ -194,11 +153,8 @@ export default function ProfilePage() {
             "
           >
             <div className="flex items-center justify-between">
-
               <div>
-                <p className="text-slate-500 text-sm">
-                  Token Digunakan
-                </p>
+                <p className="text-slate-500 text-sm">Token Digunakan</p>
 
                 <h3
                   className="
@@ -211,11 +167,7 @@ export default function ProfilePage() {
                 </h3>
               </div>
 
-              <Sparkles
-                size={24}
-                className="text-cyan-400"
-              />
-
+              <Sparkles size={24} className="text-cyan-400" />
             </div>
           </div>
 
@@ -229,11 +181,8 @@ export default function ProfilePage() {
             "
           >
             <div className="flex items-center justify-between">
-
               <div>
-                <p className="text-slate-500 text-sm">
-                  Bergabung
-                </p>
+                <p className="text-slate-500 text-sm">Bergabung</p>
 
                 <h3
                   className="
@@ -246,15 +195,10 @@ export default function ProfilePage() {
                 </h3>
               </div>
 
-              <Clock3
-                size={24}
-                className="text-cyan-400"
-              />
-
+              <Clock3 size={24} className="text-cyan-400" />
             </div>
           </div>
         </div>
-
       </div>
     </DashboardLayout>
   );

@@ -9,7 +9,13 @@ export interface WalletData {
 export interface TopupPackage {
   id: number;
 
+  name: string;
+
   token: number;
 
   price: string;
+
+  description: string;
+
+  popular: boolean;
 }

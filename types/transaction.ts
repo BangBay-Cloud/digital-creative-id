@@ -3,6 +3,8 @@ export interface TransactionData {
 
   date: string;
 
+  packageName: string;
+
   token: number;
 
   price: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import { ImagePlus, Upload, X } from "lucide-react";
+import { Upload, X } from "lucide-react";
 
 import { useRef, useState } from "react";
 
@@ -57,9 +57,13 @@ export default function ProductUpload({ value, onChange }: ProductUploadProps) {
       {preview ? (
         <div
           className="
-            relative 
+            relative
+            flex
+            h-72
+            items-center
+            justify-center
             overflow-hidden
-            rounded-3xl
+            rounded-lg
             border
             border-slate-800
             bg-slate-900
@@ -69,9 +73,10 @@ export default function ProductUpload({ value, onChange }: ProductUploadProps) {
             src={preview}
             alt="product"
             className="
-              h-72
-              w-full
-              object-cover
+              max-h-65
+              max-w-110
+              object-contain
+              rounded-lg
             "
           />
 
@@ -80,21 +85,22 @@ export default function ProductUpload({ value, onChange }: ProductUploadProps) {
             onClick={handleRemove}
             className="
               absolute
-              right-4
-              top-4
+              right-2
+              top-2
+              z-10
               flex
-              h-10
-              w-10
+              h-5
+              w-5
               items-center
               justify-center
-              rounded-xl
-              bg-black/60
-              backdrop-blur
+              rounded-full
+              bg-black/70
+              text-white
               transition-all
               hover:bg-red-500
             "
           >
-            <X size={18} />
+            <X size={12} />
           </button>
         </div>
       ) : (
@@ -135,11 +141,24 @@ export default function ProductUpload({ value, onChange }: ProductUploadProps) {
           </div>
 
           <div className="text-center">
-            <h3 className="mt-2 text-lg font-medium text-white">
+            <h3
+              className="
+                mt-2
+                text-lg
+                font-medium
+                text-white
+              "
+            >
               Upload Product
             </h3>
 
-            <p className="mt-2 text-xs text-slate-500">
+            <p
+              className="
+                mt-2
+                text-xs
+                text-slate-500
+              "
+            >
               Upload gambar produk untuk membuat storyboard AI
             </p>
           </div>
